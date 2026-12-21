@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+src
+app.json
+eas.json
+ios
+android
+assets/images
+scripts
+*.md

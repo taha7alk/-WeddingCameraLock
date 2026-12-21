@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Wedding guest privacy protection system - Camera lock via QR codes">
+    <title>Wedding Camera Lock - Privacy Protection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 20px;
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #aaa;
+        }
+
+        .card {
+            background-color: #2a2a2a;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .status-box {
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+            color: #000;
+            transition: all 0.3s;
+        }
+
+        .status-box.locked {
+            background-color: #ff4444;
+        }
+
+        .status-box.unlocked {
+            background-color: #44ff44;
+        }
+
+        .status-text {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .status-subtext {
+            font-size: 14px;
+        }
+
+        .guest-info {
+            background-color: #333;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #aaa;
+            display: none;
+        }
+
+        .guest-info.show {
+            display: block;
+        }
+
+        .button {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: #0066ff;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .button:hover {
+            background-color: #0052cc;
+        }
+
+        .demo-section {
+            background-color: #333;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .demo-section h3 {
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .demo-button {
+            flex: 1;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .demo-button:hover {
+            opacity: 0.8;
+        }
+
+        .entry-btn {
+            background-color: #0066ff;
+        }
+
+        .exit-btn {
+            background-color: #ff6600;
+        }
+
+        .emergency-button {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: #ff4444;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .emergency-button:hover {
+            background-color: #cc0000;
+        }
+
+        .instructions {
+            background-color: #333;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .instructions h3 {
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .qr-section {
+            background-color: #333;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .qr-section h3 {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .qr-section a {
+            color: #0066ff;
+            text-decoration: none;
+        }
+
+        .qr-section a:hover {
+            text-decoration: underline;
+        }
+
+        .qr-section ul {
+            margin-top: 10px;
+            margin-left: 20px;
+        }
+
+        .qr-section li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        code {
+            background-color: #1a1a1a;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px 0;
+            border-top: 1px solid #333;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .version {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .title {
+                font-size: 24px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="title">📷 Wedding Camera Lock</div>
+            <div class="subtitle">Guest Privacy Protection System</div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="card">
+            <!-- Status Display -->
+            <div id="statusBox" class="status-box unlocked">
+                <div class="status-text" id="statusEmoji">🔓</div>
+                <div class="status-text" id="statusText">UNLOCKED</div>
+                <div class="status-subtext" id="statusDetail">Camera access allowed</div>
+            </div>
+
+            <!-- Guest Info -->
+            <div id="guestInfo" class="guest-info">
+                <p><strong>Guest ID:</strong> <span id="guestId"></span></p>
+                <p><strong>Entry Time:</strong> <span id="entryTime"></span></p>
+            </div>
+
+            <!-- QR Scanner Button -->
+            <button class="button" id="scanButton" onclick="scanQR()">
+                📸 Scan ENTRY QR Code
+            </button>
+
+            <!-- Demo Mode -->
+            <div class="demo-section">
+                <h3>🎯 Demo Mode (No Real QR Needed)</h3>
+                <div class="button-group">
+                    <button class="demo-button entry-btn" onclick="handleQRScan('WEDDING-ENTRY')">
+                        ENTRY
+                    </button>
+                    <button class="demo-button exit-btn" onclick="handleQRScan('WEDDING-EXIT')">
+                        EXIT
+                    </button>
+                </div>
+            </div>
+
+            <!-- Emergency Unlock -->
+            <button class="emergency-button" onclick="emergencyUnlock()">
+                🚨 Emergency Unlock
+            </button>
+
+            <!-- Instructions -->
+            <div class="instructions">
+                <h3>📋 How to Use:</h3>
+                <ol>
+                    <li>Guests scan <strong>ENTRY</strong> QR code when entering</li>
+                    <li>Camera access is restricted</li>
+                    <li>Guests scan <strong>EXIT</strong> QR code when leaving</li>
+                    <li>Camera access is restored</li>
+                </ol>
+            </div>
+
+            <!-- Generate QR Codes -->
+            <div class="qr-section">
+                <h3>🎁 Need QR Codes?</h3>
+                <p>Go to <a href="https://www.qr-code-generator.com/" target="_blank">QR Code Generator</a></p>
+                <ul>
+                    <li>QR Code 1: Text = <code>WEDDING-ENTRY</code></li>
+                    <li>QR Code 2: Text = <code>WEDDING-EXIT</code></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>🎉 Wedding Camera Lock - Protecting Guest Privacy</p>
+            <p class="version">v1.0.0</p>
+        </div>
+    </div>
+
+    <script>
+        let isLocked = false;
+        let guestId = '';
+        let entryTime = '';
+
+        // Load state from localStorage on page load
+        window.addEventListener('load', () => {
+            const savedState = localStorage.getItem('weddingCameraState');
+            if (savedState) {
+                const state = JSON.parse(savedState);
+                isLocked = state.isLocked;
+                guestId = state.guestId;
+                entryTime = state.entryTime;
+                updateUI();
+            }
+        });
+
+        function updateUI() {
+            const statusBox = document.getElementById('statusBox');
+            const statusEmoji = document.getElementById('statusEmoji');
+            const statusText = document.getElementById('statusText');
+            const statusDetail = document.getElementById('statusDetail');
+            const scanButton = document.getElementById('scanButton');
+            const guestInfo = document.getElementById('guestInfo');
+
+            if (isLocked) {
+                statusBox.className = 'status-box locked';
+                statusEmoji.textContent = '🔒';
+                statusText.textContent = 'LOCKED';
+                statusDetail.textContent = 'Camera access restricted';
+                scanButton.textContent = '📸 Scan EXIT QR Code';
+                guestInfo.className = 'guest-info show';
+                document.getElementById('guestId').textContent = guestId;
+                document.getElementById('entryTime').textContent = entryTime;
+            } else {
+                statusBox.className = 'status-box unlocked';
+                statusEmoji.textContent = '🔓';
+                statusText.textContent = 'UNLOCKED';
+                statusDetail.textContent = 'Camera access allowed';
+                scanButton.textContent = '📸 Scan ENTRY QR Code';
+                guestInfo.className = 'guest-info';
+            }
+        }
+
+        function handleQRScan(data) {
+            if (data === 'WEDDING-ENTRY') {
+                isLocked = true;
+                guestId = `guest_${Date.now()}`;
+                entryTime = new Date().toLocaleTimeString();
+                localStorage.setItem('weddingCameraState', JSON.stringify({
+                    isLocked: true,
+                    guestId: guestId,
+                    entryTime: entryTime,
+                }));
+                updateUI();
+                alert('✅ Camera LOCKED - Enjoy the wedding!');
+            } else if (data === 'WEDDING-EXIT') {
+                isLocked = false;
+                guestId = '';
+                entryTime = '';
+                localStorage.removeItem('weddingCameraState');
+                updateUI();
+                alert('✅ Camera UNLOCKED - Thank you!');
+            } else {
+                alert('❌ Invalid QR code. Please scan entry or exit code.');
+            }
+        }
+
+        function scanQR() {
+            const manualQR = prompt('Enter QR code value:\n\n- WEDDING-ENTRY\n- WEDDING-EXIT');
+            if (manualQR) {
+                handleQRScan(manualQR.trim());
+            }
+        }
+
+        function emergencyUnlock() {
+            if (confirm('Emergency unlock camera? This bypasses QR code requirement.')) {
+                isLocked = false;
+                guestId = '';
+                entryTime = '';
+                localStorage.removeItem('weddingCameraState');
+                updateUI();
+                alert('✅ Camera UNLOCKED (Emergency)');
+            }
+        }
+    </script>
+</body>
+</html>

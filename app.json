@@ -1,14 +1,18 @@
 {
   "expo": {
-    "name": "WeddingCameraLock",
-    "slug": "WeddingCameraLock",
+    "name": "Wedding Camera Lock",
+    "slug": "wedding-camera-lock",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "weddingcameralock",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "bundleIdentifier": "com.wedding.cameralock",
+      "permissions": [
+        "NSCameraUsageDescription",
+        "NSPhotoLibraryUsageDescription"
+      ]
     },
     "android": {
       "adaptiveIcon": {
@@ -17,6 +21,14 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
+      "package": "com.wedding.cameralock",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -25,6 +37,18 @@
     },
     "plugins": [
       "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera"
+        }
+      ],
+      [
+        "expo-barcode-scanner",
+        {
+          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera to scan barcodes"
+        }
+      ],
       [
         "expo-splash-screen",
         {
